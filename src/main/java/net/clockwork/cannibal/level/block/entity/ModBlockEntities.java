@@ -1,24 +1,25 @@
 package net.clockwork.cannibal.level.block.entity;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.block.ModBlocks;
 import net.clockwork.cannibal.level.block.entity.custom.BoneTrapEntity;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 public class ModBlockEntities {
 
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Clockwork.MOD_ID);
+    public static final net.neoforged.neoforge.registries.DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CannibalConundrum.MOD_ID);
 
-    public static final RegistryObject<BlockEntityType<BoneTrapEntity>> BONE_TRAP_ENTITY = register("bone_trap_entity", ModBlocks.BONE_TRAP, BoneTrapEntity::new);
+    public static final Supplier<BlockEntityType<BoneTrapEntity>> BONE_TRAP_ENTITY = register("bone_trap_entity", ModBlocks.BONE_TRAP, BoneTrapEntity::new);
 
-    private static <T extends BlockEntity> RegistryObject<BlockEntityType<T>> register(String name, RegistryObject<? extends Block> registryObject, BlockEntityType.BlockEntitySupplier<? extends BlockEntity> factory) {
-        RegistryObject<? extends BlockEntityType<? extends BlockEntity>> ret = BLOCK_ENTITIES.register(name, () -> BlockEntityType.Builder.of(factory, registryObject.get()).build(null));
-        return (RegistryObject<BlockEntityType<T>>) ret;
+    private static <T extends BlockEntity> Supplier<BlockEntityType<T>> register(String name, Supplier<? extends Block> registryObject, BlockEntityType.BlockEntitySupplier<? extends BlockEntity> factory) {
+        Supplier<? extends BlockEntityType<? extends BlockEntity>> ret = BLOCK_ENTITIES.register(name, () -> BlockEntityType.Builder.of(factory, registryObject.get()).build(null));
+        return (Supplier<BlockEntityType<T>>) ret;
     }
 
 }

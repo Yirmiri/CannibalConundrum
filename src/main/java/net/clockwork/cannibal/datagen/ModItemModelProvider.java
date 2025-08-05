@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.datagen;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.item.ModItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -13,7 +13,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModItemModelProvider extends ItemModelProvider {
     public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, Clockwork.MOD_ID, existingFileHelper);
+        super(output, CannibalConundrum.MOD_ID, existingFileHelper);
     }
 
     @Override
@@ -34,13 +34,13 @@ public class ModItemModelProvider extends ItemModelProvider {
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {
         return withExistingParent(item.getId().getPath(),
                 new ResourceLocation("item/generated")).texture("layer0",
-                new ResourceLocation(Clockwork.MOD_ID,"item/" + item.getId().getPath()));
+                new ResourceLocation(CannibalConundrum.MOD_ID,"item/" + item.getId().getPath()));
     }
 
     private ItemModelBuilder handHeldItem(RegistryObject<Item> item) {
         return withExistingParent(item.getId().getPath(),
                 new ResourceLocation("item/handheld")).texture("layer0",
-                new ResourceLocation(Clockwork.MOD_ID,"item/" + item.getId().getPath()));
+                new ResourceLocation(CannibalConundrum.MOD_ID,"item/" + item.getId().getPath()));
     }
 
     private ItemModelBuilder spawnEgg(RegistryObject<? extends Item> item) {

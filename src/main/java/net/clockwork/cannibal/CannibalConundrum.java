@@ -9,28 +9,25 @@ import net.clockwork.cannibal.level.item.ModItems;
 import net.clockwork.cannibal.level.sounds.ModSounds;
 import net.clockwork.cannibal.level.tab.ModTabs;
 import net.clockwork.cannibal.networking.ModMessages;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLLoader;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 import software.bernie.geckolib.GeckoLib;
 
-@Mod(Clockwork.MOD_ID)
-public class Clockwork {
-    public static final Logger LOGGER = LogUtils.getLogger();
+@Mod(CannibalConundrum.MOD_ID)
+public class CannibalConundrum {
     public static final String MOD_ID = "cannibal";
+    public static final Logger LOGGER = LogUtils.getLogger();
 
-    public Clockwork()
-    {
-        GeckoLib.initialize();
+    public CannibalConundrum() {
+        //GeckoLib.initialize();
 
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        IEventBus modEventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
 
-        MinecraftForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(this);
 
         ModItems.ITEMS.register(modEventBus);
 
@@ -46,7 +43,7 @@ public class Clockwork {
 
         ModEntity.ENTITIES.register(modEventBus);
 
-        ModItems.loadAnimatedItems();
+        //ModItems.loadAnimatedItems();
 
         modEventBus.addListener(this::commonSetup);
     }
@@ -56,5 +53,4 @@ public class Clockwork {
             ModMessages.register();
         });
     }
-
 }

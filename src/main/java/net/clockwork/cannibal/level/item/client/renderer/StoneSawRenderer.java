@@ -1,7 +1,7 @@
 package net.clockwork.cannibal.level.item.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.item.client.model.StoneSawModel;
 import net.clockwork.cannibal.level.item.custom.StoneSawItem;
 import net.clockwork.cannibal.level.sounds.ModSounds;
@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -22,8 +21,8 @@ import java.util.HashMap;
 public class StoneSawRenderer extends GeoItemRenderer<StoneSawItem> {
 
     private ItemStack stack = ItemStack.EMPTY;
-    private final ResourceLocation textureLocation1 = new ResourceLocation(Clockwork.MOD_ID, "textures/item/stone_saw_1.png");
-    private final ResourceLocation textureLocation2 = new ResourceLocation(Clockwork.MOD_ID, "textures/item/stone_saw_2.png");
+    private final ResourceLocation textureLocation1 = new ResourceLocation(CannibalConundrum.MOD_ID, "textures/item/stone_saw_1.png");
+    private final ResourceLocation textureLocation2 = new ResourceLocation(CannibalConundrum.MOD_ID, "textures/item/stone_saw_2.png");
     public static HashMap<Player, TickableChainsawSound> sound = new HashMap<>();
 
     public StoneSawRenderer() {

@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.datagen;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.sounds.ModSounds;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +18,7 @@ public class SoundProvider extends SoundDefinitionsProvider {
      * @param helper The existing file helper provided by the event you are initializing this provider in.
      */
     protected SoundProvider(PackOutput output, ExistingFileHelper helper) {
-        super(output, Clockwork.MOD_ID, helper);
+        super(output, CannibalConundrum.MOD_ID, helper);
     }
 
     @Override
@@ -33,6 +33,6 @@ public class SoundProvider extends SoundDefinitionsProvider {
     }
 
     private void addDefinition(String name, SoundDefinition definition) {
-        definition.with(sound(new ResourceLocation(Clockwork.MOD_ID, name)));
+        definition.with(sound(new ResourceLocation(CannibalConundrum.MOD_ID, name)));
     }
 }

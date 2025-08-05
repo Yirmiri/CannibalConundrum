@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.datagen;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.damage.ModDamageTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -16,6 +16,6 @@ public class DatapackProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
 
     public DatapackProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, BUILDER, Set.of(Clockwork.MOD_ID));
+        super(output, registries, BUILDER, Set.of(CannibalConundrum.MOD_ID));
     }
 }

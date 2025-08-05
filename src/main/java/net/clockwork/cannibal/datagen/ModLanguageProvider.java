@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.datagen;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.block.ModBlocks;
 import net.clockwork.cannibal.level.damage.ModDamageTypes;
 import net.clockwork.cannibal.level.effect.ModEffects;
@@ -18,7 +18,7 @@ import org.apache.commons.lang3.text.WordUtils;
 
 public class ModLanguageProvider extends LanguageProvider {
     public ModLanguageProvider(PackOutput output) {
-        super(output, Clockwork.MOD_ID, "en_us");
+        super(output, CannibalConundrum.MOD_ID, "en_us");
     }
 
     @Override
@@ -26,19 +26,19 @@ public class ModLanguageProvider extends LanguageProvider {
 
         for (RegistryObject<Item> item : ModItems.ITEMS.getEntries()) {
             if (item.get() instanceof BlockItem) continue;
-            add(item.get(), WordUtils.capitalize(item.get().getDescriptionId().replace("item." + Clockwork.MOD_ID + ".", "").replace("_", " ")));
+            add(item.get(), WordUtils.capitalize(item.get().getDescriptionId().replace("item." + CannibalConundrum.MOD_ID + ".", "").replace("_", " ")));
         }
 
         for (RegistryObject<Block> block : ModBlocks.BLOCKS.getEntries()) {
-            add(block.get(), WordUtils.capitalize(block.get().getDescriptionId().replace("block." + Clockwork.MOD_ID + ".", "").replace("_", " ")));
+            add(block.get(), WordUtils.capitalize(block.get().getDescriptionId().replace("block." + CannibalConundrum.MOD_ID + ".", "").replace("_", " ")));
         }
 
         for (RegistryObject<MobEffect> mobEffect : ModEffects.EFFECTS.getEntries()) {
-            add(mobEffect.get(), WordUtils.capitalize(mobEffect.get().getDescriptionId().replace("effect." + Clockwork.MOD_ID + ".", "").replace("_", " ")));
+            add(mobEffect.get(), WordUtils.capitalize(mobEffect.get().getDescriptionId().replace("effect." + CannibalConundrum.MOD_ID + ".", "").replace("_", " ")));
         }
 
         for (RegistryObject<EntityType<?>> mobEffect : ModEntity.ENTITIES.getEntries()) {
-            add(mobEffect.get(), WordUtils.capitalize(mobEffect.get().getDescriptionId().replace("entity." + Clockwork.MOD_ID + ".", "").replace("_", " ")));
+            add(mobEffect.get(), WordUtils.capitalize(mobEffect.get().getDescriptionId().replace("entity." + CannibalConundrum.MOD_ID + ".", "").replace("_", " ")));
         }
 
         add("creativemodetab.clockwork", "Cannibal Conundrum");

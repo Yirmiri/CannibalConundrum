@@ -1,6 +1,5 @@
 package net.clockwork.cannibal.level.item.custom;
 
-import net.clockwork.cannibal.Clockwork;
 import net.clockwork.cannibal.level.effect.ModEffects;
 import net.clockwork.cannibal.level.item.interfaces.CannibalFoodItem;
 import net.minecraft.world.effect.MobEffectInstance;

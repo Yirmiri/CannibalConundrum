@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.datagen;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.block.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModBlockStateProvider extends BlockStateProvider {
     public ModBlockStateProvider(PackOutput output, ExistingFileHelper exFileHelper) {
-        super(output, Clockwork.MOD_ID, exFileHelper);
+        super(output, CannibalConundrum.MOD_ID, exFileHelper);
     }
 
     @Override
@@ -27,7 +27,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void horizontalBlockWithItem(RegistryObject<? extends Block> blockRegistryObject) {
         Block block = blockRegistryObject.get();
-        ModelFile.ExistingModelFile model = new ModelFile.ExistingModelFile(new ResourceLocation(Clockwork.MOD_ID, "block/" + block.getDescriptionId().replace("block." + Clockwork.MOD_ID + ".", "")), models().existingFileHelper);
+        ModelFile.ExistingModelFile model = new ModelFile.ExistingModelFile(new ResourceLocation(CannibalConundrum.MOD_ID, "block/" + block.getDescriptionId().replace("block." + CannibalConundrum.MOD_ID + ".", "")), models().existingFileHelper);
         horizontalBlock(block, model);
         simpleBlockItem(block, model);
     }

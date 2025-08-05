@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.event;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.clockwork.cannibal.level.item.ModItems;
 import net.clockwork.cannibal.level.item.custom.StoneSawItem;
 import net.clockwork.cannibal.util.MovementUtil;
@@ -20,7 +20,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = Clockwork.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = CannibalConundrum.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CommonForgeEvents {
 
     @SubscribeEvent

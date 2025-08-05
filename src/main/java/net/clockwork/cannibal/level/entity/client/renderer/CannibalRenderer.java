@@ -3,28 +3,21 @@ package net.clockwork.cannibal.level.entity.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.clockwork.cannibal.Clockwork;
 import net.clockwork.cannibal.level.entity.client.model.CannibalModel;
 import net.clockwork.cannibal.level.entity.custom.Cannibal;
-import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
-import software.bernie.example.entity.DynamicExampleEntity;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
-import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
-import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 import javax.annotation.Nullable;
 
-import java.time.Clock;
 import java.util.Optional;
 
 import static net.minecraft.client.model.geom.PartNames.*;

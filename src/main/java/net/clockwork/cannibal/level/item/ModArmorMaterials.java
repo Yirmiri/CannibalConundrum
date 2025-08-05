@@ -1,6 +1,6 @@
 package net.clockwork.cannibal.level.item;
 
-import net.clockwork.cannibal.Clockwork;
+import net.clockwork.cannibal.CannibalConundrum;
 import net.minecraft.Util;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -71,7 +71,7 @@ public enum ModArmorMaterials implements ArmorMaterial {
     }
 
     public String getName() {
-        return Clockwork.MOD_ID + ":" + this.name;
+        return CannibalConundrum.MOD_ID + ":" + this.name;
     }
 
     public float getToughness() {

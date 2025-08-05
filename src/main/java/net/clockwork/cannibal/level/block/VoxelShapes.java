@@ -18,5 +18,4 @@ public class VoxelShapes {
     public static final VoxelShape BONE_TRAP = Stream.of(
             Block.box(1, 0, 1, 15, 5, 15)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
-
 }
