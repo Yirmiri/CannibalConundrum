@@ -2,8 +2,6 @@ package net.clockwork.cannibal.level.item.custom;
 
 import net.clockwork.cannibal.level.item.client.renderer.StoneSawRenderer;
 import net.clockwork.cannibal.level.sounds.ModSounds;
-import net.clockwork.cannibal.networking.ModMessages;
-import net.clockwork.cannibal.networking.S2C.PlayChainsawSoundS2CPacket;
 import net.clockwork.cannibal.util.Misc;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.BlockPos;

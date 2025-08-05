@@ -50,7 +50,7 @@
     {
       "weight": 10,
       "element": {
-        "location": "cannibal:cannibal_villagesmall_brick_house",
+        "location": "cannibal:cannibal_village/small_brick_house",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
