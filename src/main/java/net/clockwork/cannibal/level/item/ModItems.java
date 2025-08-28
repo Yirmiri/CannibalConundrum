@@ -21,9 +21,9 @@ public class ModItems {
     public static final Supplier<Item> BONE_TRAP = ITEMS.register("bone_trap", () -> new BoneTrapItem(ModBlocks.BONE_TRAP.get(), new Item.Properties()));
 
     //TOOLS
-    public static final Supplier<Item> BONE_SWORD = ITEMS.register("bone_sword", () -> new SwordItem(Tiers.GOLD, 5, -2.4F, new Item.Properties().rarity(Rarity.RARE)));
-    public static final Supplier<Item> BONE_MASK = ITEMS.register("bone_mask", () -> new BoneMaskItem(ModArmorMaterials.BONE, ArmorItem.Type.HELMET, new Item.Properties()));
-    public static final Supplier<Item> STONE_SAW = ITEMS.register("stone_saw", () -> new StoneSawItem(Tiers.DIAMOND, 9, -3.5F, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final Supplier<Item> BONE_SWORD = ITEMS.register("bone_sword", () -> new SwordItem(Tiers.GOLD, new Item.Properties().rarity(Rarity.RARE))); //5, -2.4F
+    public static final Supplier<Item> BONE_MASK = ITEMS.register("bone_mask", () -> new BoneMaskItem(ArmorMaterials.GOLD, ArmorItem.Type.HELMET, new Item.Properties())); //9, -3.5F
+    public static final Supplier<Item> STONE_SAW = ITEMS.register("stone_saw", () -> new StoneSawItem(Tiers.DIAMOND, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     //FOODS
     public static final Supplier<Item> FRESH_FLESH = ITEMS.register("fresh_flesh", () -> new FleshItem(new Item.Properties().food(ModFoods.FRESH_FLESH)));

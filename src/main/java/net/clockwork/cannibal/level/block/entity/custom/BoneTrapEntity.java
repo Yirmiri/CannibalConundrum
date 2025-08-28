@@ -14,10 +14,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
 
 public class BoneTrapEntity extends BaseEntityBlock {
     public int releaseTicks = 0;
@@ -71,30 +71,30 @@ public class BoneTrapEntity extends BaseEntityBlock {
         }));
     }
 
-    @Override
-    protected void saveAdditional(@NotNull CompoundTag pTag) {
-        super.saveAdditional(pTag);
-        pTag.putBoolean("closed", this.occupied);
-        pTag.putInt("snares", this.snareTotal);
-    }
-
-    @Override
-    public void load(@NotNull CompoundTag pTag) {
-        super.load(pTag);
-        if (pTag.contains("closed")) {
-            this.occupied = pTag.getBoolean("closed");
-        }
-        if (pTag.contains("snares")) {
-            this.snareTotal = pTag.getInt("snares");
-        }
-    }
-
-    @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
-        saveAdditional(tag);
-        return tag;
-    }
+//    @Override
+//    protected void saveAdditional(@NotNull CompoundTag pTag) {
+//        super.saveAdditional(pTag);
+//        pTag.putBoolean("closed", this.occupied);
+//        pTag.putInt("snares", this.snareTotal);
+//    }
+//
+//    @Override
+//    public void load(@NotNull CompoundTag pTag) {
+//        super.load(pTag);
+//        if (pTag.contains("closed")) {
+//            this.occupied = pTag.getBoolean("closed");
+//        }
+//        if (pTag.contains("snares")) {
+//            this.snareTotal = pTag.getInt("snares");
+//        }
+//    }
+//
+//    @Override
+//    public CompoundTag getUpdateTag() {
+//        CompoundTag tag = super.getUpdateTag();
+//        saveAdditional(tag);
+//        return tag;
+//    }
 
     @Nullable
     @Override

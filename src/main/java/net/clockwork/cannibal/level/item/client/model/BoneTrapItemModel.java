@@ -9,16 +9,16 @@ public class BoneTrapItemModel extends GeoModel<BoneTrapItem> {
 
     @Override
     public ResourceLocation getModelResource(BoneTrapItem animatable) {
-        return new ResourceLocation(CannibalConundrum.MOD_ID, "geo/block/bone_trap.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "geo/block/bone_trap.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(BoneTrapItem animatable) {
-        return new ResourceLocation(CannibalConundrum.MOD_ID, "textures/block/bone_trap.png");
+        return ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "textures/block/bone_trap.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(BoneTrapItem animatable) {
-        return new ResourceLocation(CannibalConundrum.MOD_ID, "animations/block/bone_trap.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "animations/block/bone_trap.animation.json");
     }
 }

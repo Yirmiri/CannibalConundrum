@@ -12,9 +12,9 @@ public class Cannibalism extends MobEffect {
         super(pCategory, pColor);
     }
 
-    @Override
-    public List<ItemStack> getCurativeItems() {
-        return List.of(ItemStack.EMPTY);
-    }
+//    @Override
+//    public List<ItemStack> getCurativeItems() {
+//        return List.of(ItemStack.EMPTY);
+//    }
 
 }

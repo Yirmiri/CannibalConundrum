@@ -8,7 +8,7 @@ import software.bernie.geckolib.model.DefaultedBlockGeoModel;
 public class BoneTrapModel extends DefaultedBlockGeoModel<BoneTrapEntity> {
 
     public BoneTrapModel() {
-        super(new ResourceLocation(CannibalConundrum.MOD_ID, "bone_trap"));
+        super(ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "bone_trap"));
     }
 
 }

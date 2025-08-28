@@ -7,8 +7,8 @@ import software.bernie.geckolib.model.GeoModel;
 
 public class BoneMaskModel extends GeoModel<BoneMaskItem> {
 
-    ResourceLocation modelLocation = new ResourceLocation(CannibalConundrum.MOD_ID, "geo/item/bone_mask.geo.json");
-    ResourceLocation textureLocation = new ResourceLocation(CannibalConundrum.MOD_ID, "textures/item/bone_mask_armor.png");
+    ResourceLocation modelLocation = ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "geo/item/bone_mask.geo.json");
+    ResourceLocation textureLocation = ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "textures/item/bone_mask_armor.png");
 
     @Override
     public ResourceLocation getModelResource(BoneMaskItem animatable) {

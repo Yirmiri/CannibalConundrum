@@ -19,7 +19,7 @@ public abstract class ItemMixin {
     @Inject(at = @At("HEAD"), method = "use", cancellable = true)
     public void useInject(Level pLevel, Player pPlayer, InteractionHand pUsedHand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
         ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-        if (stack.isEdible() && pPlayer.hasEffect(ModEffects.CANNIBALISM) && !(stack.getItem() instanceof CannibalFoodItem)) {
+        if (stack.getItem().getFoodProperties(stack, null) != null && pPlayer.hasEffect(ModEffects.CANNIBALISM) && !(stack.getItem() instanceof CannibalFoodItem)) {
             cir.setReturnValue(InteractionResultHolder.fail(stack));
         }
     }

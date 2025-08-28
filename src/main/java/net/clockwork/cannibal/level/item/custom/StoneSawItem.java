@@ -5,6 +5,8 @@ import net.clockwork.cannibal.level.sounds.ModSounds;
 import net.clockwork.cannibal.util.Misc;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -22,14 +24,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
@@ -39,13 +42,12 @@ public class StoneSawItem extends AxeItem implements GeoItem {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public static final List<SoundEvent> REV_SOUNDS = List.of(ModSounds.STONE_SAW_REV_1.get(), ModSounds.STONE_SAW_REV_2.get(), ModSounds.STONE_SAW_REV_3.get(), ModSounds.STONE_SAW_REV_4.get());
-    public static final List<SoundEvent> SWING_SOUNDS = List.of(ModSounds.STONE_SAW_SWING_1.get(), ModSounds.STONE_SAW_SWING_2.get());
+    public static final List<Holder<SoundEvent>> REV_SOUNDS = List.of(ModSounds.STONE_SAW_REV_1, ModSounds.STONE_SAW_REV_2, ModSounds.STONE_SAW_REV_3, ModSounds.STONE_SAW_REV_4);
+    public static final List<Holder<SoundEvent>> SWING_SOUNDS = List.of(ModSounds.STONE_SAW_SWING_1, ModSounds.STONE_SAW_SWING_2);
 
-    public StoneSawItem(Tier pTier, int pAttackDamageModifier, float pAttackSpeedModifier, Properties pProperties) {
-        super(pTier, pAttackDamageModifier, pAttackSpeedModifier, pProperties);
+    public StoneSawItem(Tier tier, Properties properties) {
+        super(tier, properties);
     }
-
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
@@ -53,7 +55,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
     }
 
     @Override
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+    public void initializeClient(Consumer<net.neoforged.neoforge.client.extensions.common.IClientItemExtensions> consumer) {
         consumer.accept(new IClientItemExtensions() {
             private StoneSawRenderer renderer;
 
@@ -70,7 +72,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand) {
         ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-        CompoundTag tag = stack.getOrCreateTag();
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (tag.contains("rev") || pUsedHand.equals(InteractionHand.OFF_HAND))
             return InteractionResultHolder.fail(stack);
         if (!tag.contains("rev_count")) {
@@ -80,7 +82,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
             tag.putInt("rev_count", tag.getInt("rev_count") + 1);
             pPlayer.getCooldowns().addCooldown(stack.getItem(), 20);
             if (pPlayer.level() instanceof ServerLevel serverLevel) {
-                SoundEvent event = REV_SOUNDS.get(tag.getInt("rev_count"));
+                SoundEvent event = REV_SOUNDS.get(tag.getInt("rev_count")).value();
                 serverLevel.playSound(null, pPlayer.getOnPos().above(), event, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
         } else {
@@ -90,7 +92,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
     }
 
     public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
-        CompoundTag tag = pStack.getOrCreateTag();
+        CompoundTag tag = pStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.contains("rev")) {
             tag.putBoolean("rev", true);
             tag.putUUID("player", pLivingEntity.getUUID());
@@ -100,7 +102,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
 
     @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
-        CompoundTag tag = stack.getOrCreateTag();
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.contains("rev")) {
             return true;
         }
@@ -109,7 +111,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
 
     @Override
     public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) {
-        CompoundTag tag = pStack.getOrCreateTag();
+        CompoundTag tag = pStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (pEntity instanceof LivingEntity livingEntity) {
             if (livingEntity.getItemInHand(InteractionHand.OFF_HAND) == pStack) {
                 resetRev(pStack);
@@ -132,14 +134,14 @@ public class StoneSawItem extends AxeItem implements GeoItem {
 
     @Override
     public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
-        CompoundTag tag = stack.getOrCreateTag();
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
 
         if (!tag.contains("rev")) return false;
         if (!tag.contains("cooldown")) tag.putInt("cooldown", 0);
         if (tag.getInt("cooldown") > entity.tickCount) return false;
 
         tag.putInt("cooldown", entity.tickCount + 20);
-        SoundEvent event = Misc.getRandom(SWING_SOUNDS);
+        SoundEvent event = Misc.getRandom(SWING_SOUNDS).value();
         if (entity.level() instanceof ServerLevel serverLevel) {
             serverLevel.playSound(null, entity.getOnPos().above(), event, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
@@ -154,7 +156,7 @@ public class StoneSawItem extends AxeItem implements GeoItem {
     }
 
     public static void resetRev(ItemStack stack) {
-        CompoundTag tag = stack.getOrCreateTag();
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (tag.contains("rev")) {
             tag.remove("rev");
         }
@@ -176,17 +178,11 @@ public class StoneSawItem extends AxeItem implements GeoItem {
 
     @Override
     public float getDestroySpeed(ItemStack pStack, BlockState pState) {
-        return !pStack.getOrCreateTag().contains("rev") ? 0.0F : pState.is(BlockTags.MINEABLE_WITH_AXE) ? 30.0F : 0.0F;
+        return !pStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains("rev") ? 0.0F : pState.is(BlockTags.MINEABLE_WITH_AXE) ? 30.0F : 0.0F;
     }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
-
-    @Override
-    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
-        return false;
-    }
-
 }

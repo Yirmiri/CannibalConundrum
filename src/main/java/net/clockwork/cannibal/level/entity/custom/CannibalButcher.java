@@ -82,6 +82,7 @@ public class CannibalButcher extends Monster implements GeoEntity {
                 .add(Attributes.ATTACK_SPEED, 0.5F)
                 .add(Attributes.MAX_HEALTH, 175.0F)
                 .add(Attributes.FOLLOW_RANGE, 32.0F)
+                .add(Attributes.ENTITY_INTERACTION_RANGE, 7.0F)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 10.0F);
     }
 

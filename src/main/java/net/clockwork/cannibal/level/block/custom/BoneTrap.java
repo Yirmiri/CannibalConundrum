@@ -1,8 +1,10 @@
 package net.clockwork.cannibal.level.block.custom;
 
+import com.mojang.serialization.MapCodec;
 import net.clockwork.cannibal.level.block.VoxelShapes;
 import net.clockwork.cannibal.level.block.custom.base.AnimatedItem;
 import net.clockwork.cannibal.level.block.custom.base.BaseHorizontalEntityBlock;
+import net.clockwork.cannibal.level.block.custom.base.BaseWaterloggedBlock;
 import net.clockwork.cannibal.level.block.entity.custom.BoneTrapEntity;
 import net.clockwork.cannibal.level.damage.ModDamageTypes;
 import net.clockwork.cannibal.level.entity.custom.CannibalButcher;
@@ -13,6 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -23,6 +26,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,9 +36,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class BoneTrap extends BaseHorizontalEntityBlock implements AnimatedItem {
+    public static final MapCodec<BoneTrap> CODEC = simpleCodec(BoneTrap::new);
 
     public BoneTrap(Properties pProperties) {
         super(pProperties);
+    }
+
+    @Override
+    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return CODEC;
     }
 
     @Override
@@ -58,28 +68,28 @@ public class BoneTrap extends BaseHorizontalEntityBlock implements AnimatedItem 
                 }
                 livingEntity.teleportTo(pPos.getX() + 0.5F, pPos.getY(), pPos.getZ() + 0.5F);
                 livingEntity.hurt(Misc.damageSource(ModDamageTypes.BONE_TRAP, pLevel), 5.0F);
-                pLevel.playSound(null, pPos, ModSounds.BONE_TRAP_SNAP.get(), SoundSource.BLOCKS);
+                pLevel.playSound(null, pPos, ModSounds.BONE_TRAP_SNAP.value(), SoundSource.BLOCKS);
             }
         }
     }
 
     @Override
-    public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
-        if (pLevel.isClientSide) return InteractionResult.FAIL;
-        BoneTrapEntity trapEntity = (BoneTrapEntity) pLevel.getBlockEntity(pPos);
-        if (trapEntity == null) return InteractionResult.FAIL;
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (level.isClientSide) return ItemInteractionResult.FAIL;
+        BoneTrapEntity trapEntity = (BoneTrapEntity) level.getBlockEntity(pos);
+        if (trapEntity == null) return ItemInteractionResult.FAIL;
 
-        ItemStack used = pPlayer.getItemInHand(pHand);
+        ItemStack used = player.getItemInHand(hand);
 
         if (used.is(Items.STICK)) {
             used.shrink(1);
             trapEntity.occupied = true;
             trapEntity.setChanged();
-            pLevel.sendBlockUpdated(pPos, pState, pState, Block.UPDATE_ALL);
-            return InteractionResult.SUCCESS;
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+            return ItemInteractionResult.SUCCESS;
         }
 
-        return InteractionResult.PASS;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

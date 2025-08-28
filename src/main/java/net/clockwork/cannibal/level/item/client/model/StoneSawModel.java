@@ -7,7 +7,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 public class StoneSawModel extends GeoModel<StoneSawItem> {
 
-    ResourceLocation modelLocation = new ResourceLocation(CannibalConundrum.MOD_ID, "geo/item/stone_saw.geo.json");
+    ResourceLocation modelLocation = ResourceLocation.fromNamespaceAndPath(CannibalConundrum.MOD_ID, "geo/item/stone_saw.geo.json");
 
     @Override
     public ResourceLocation getModelResource(StoneSawItem animatable) {

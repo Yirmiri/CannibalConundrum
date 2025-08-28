@@ -26,7 +26,7 @@ public abstract class AbstractVillagerMixin extends AgeableMob {
     }
 
     @Inject(at = @At("HEAD"), method = "finalizeSpawn")
-    public void finalize(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, SpawnGroupData pSpawnData, CompoundTag pDataTag, CallbackInfoReturnable<SpawnGroupData> cir) {
+    public void finalize(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         this.goalSelector.addGoal(1, new AvoidGoal<>(this, Cannibal.class, 16));
         this.goalSelector.addGoal(1, new AvoidGoal<>(this, CannibalButcher.class, 16));
     }

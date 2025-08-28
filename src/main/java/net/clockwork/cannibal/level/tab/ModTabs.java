@@ -9,24 +9,23 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 public class ModTabs {
-
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CannibalConundrum.MOD_ID);
 
-    public static final RegistryObject<CreativeModeTab> CANNIBAL_TAB = TABS.register("cc", () -> CreativeModeTab.builder()
-            .title(Component.translatable("creativemodetab.clockwork")).icon(() ->
-                    new ItemStack(ModItems.STONE_SAW.get())).displayItems((enabledFeatures, entries) -> {
-                for (RegistryObject<Block> key : ModBlocks.BLOCKS.getEntries()) {
-                    entries.accept(key.get());
-                }
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CANNIBAL_TAB = TABS.register("cc", () -> CreativeModeTab.builder()
+            .title(Component.translatable("creativemodetab.clockwork"))
+                    .icon(() -> new ItemStack(ModItems.STONE_SAW.get())).displayItems((parameters, output) -> {
+                        for (DeferredHolder<Block, ?> block : ModBlocks.BLOCKS.getEntries()) {
+                            output.accept(block.get());
+                        }
 
-                for (RegistryObject<Item> key : ModItems.ITEMS.getEntries()) {
-                    entries.accept(key.get());
-                }
-            }).build());
-
-
+                        for (DeferredHolder<Item, ?> item : ModItems.ITEMS.getEntries()) {
+                            output.accept(item.get());
+                        }
+                    }).build());
 }

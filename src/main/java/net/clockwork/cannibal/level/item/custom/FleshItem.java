@@ -16,8 +16,8 @@ public class FleshItem extends Item implements CannibalFoodItem {
     @Override
     public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
 
-        if (!pLivingEntity.hasEffect(ModEffects.CANNIBALISM.get())) {
-            pLivingEntity.addEffect(new MobEffectInstance(ModEffects.CANNIBALISM.get(), 12000));
+        if (!pLivingEntity.hasEffect(ModEffects.CANNIBALISM)) {
+            pLivingEntity.addEffect(new MobEffectInstance(ModEffects.CANNIBALISM, 12000));
         }
 
         return super.finishUsingItem(pStack, pLevel, pLivingEntity);

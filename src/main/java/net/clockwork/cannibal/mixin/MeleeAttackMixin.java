@@ -31,11 +31,10 @@ public abstract class MeleeAttackMixin extends Goal {
         }
     }
 
-    @Inject(at = @At("HEAD"), method = "getAttackReachSqr", cancellable = true)
+    @Inject(at = @At("HEAD"), method = "getAttackReachSqr", cancellable = true) //TODO: Is an attribute now?
     public void reachInject(LivingEntity pAttackTarget, CallbackInfoReturnable<Double> cir) {
         if (this.mob instanceof CannibalButcher) {
             cir.setReturnValue(7.00D);
         }
     }
-
 }
